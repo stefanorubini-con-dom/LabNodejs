@@ -1,8 +1,11 @@
-const ms = require('ms');
-const durate = [500, 45000, 120000, 7200000, 172800000];
-console.log('--- Conversione durate ---');
-durate.forEach((tempo) => {
-  const formatoBreve = ms(tempo);
-  const formatoEsteso = ms(tempo, { long: true });
-  console.log(`${tempo} ms -> ${formatoBreve} (${formatoEsteso})`);
+const express = require('express');
+const app = express();
+const port = 3000;
+
+app.get('/', (req, res) => {
+  res.send('We are Charli Kirk');
+});
+
+app.listen(port, () => {
+  console.log(`Applicazione di test in ascolto sulla porta ${port}`);
 });
